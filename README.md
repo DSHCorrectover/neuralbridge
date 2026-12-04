@@ -24,6 +24,16 @@ npx neuralbridge-gateway nb report                # shareable HTML audit report
 
 The report page is generated from the chain itself — open it, send it to whoever asked "prove what the agent did". Tamper test: change one byte of any receipt, re-run `nb verify`, watch it go red.
 
+## Three moments of verification — one layer is a feature; all three are the product
+
+Competitors cover one moment. An agent's action is only as trustworthy as its weakest:
+
+1. **Before — admission.** Who may call what. The gateway enforces an allowlist; the authorization rules themselves are inspectable — not a prompt-level promise. (ECR recovery-admission: six orthogonal dimensions, 288 fixed vectors.)
+2. **During — receipts.** Every tool call signed *before forwarding*, digest-only args, hash-chained, and a refusal produces evidence too. Not just fail-closed: fail-with-evidence. (This package.)
+3. **After — independent verification.** `nb verify` re-checks every signature offline; `nb report` renders the chain into a shareable audit page; judgment vectors and cross-verifier divergence live in corpus repos anyone can replay. No trust in the agent, the gateway, or us.
+
+Each layer alone will eventually be matched. The moat is that all three speak one spec — [draft-correctover-ccs](https://datatracker.ietf.org/doc/draft-correctover-ccs/) (individual submission, not an RFC or IETF endorsement) — so the admission decision, the in-flight receipt, and the post-hoc audit reference the same signed vocabulary.
+
 ## Who this is for
 
 - **Audit & assurance** — workpapers citing agent work need agent-action evidence, not platform self-testimony. See the working demo: [`audit/`](audit/) — a reconciliation agent whose policy-rejected write is itself receipted.
