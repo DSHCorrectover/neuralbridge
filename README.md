@@ -22,7 +22,7 @@ npx neuralbridge-gateway nb verify                # chain integrity + every sign
 npx neuralbridge-gateway nb report                # shareable HTML audit report
 ```
 
-The report page is generated from the chain itself — open it, send it to whoever asked "prove what the agent did". Tamper test: change one byte of any receipt, re-run `nb verify`, watch it go red.
+The report page is generated from the chain itself — [see a generated sample](audit/report-sample.html) — open it, send it to whoever asked "prove what the agent did". Tamper test: change one byte of any receipt, re-run `nb verify`, watch it go red.
 
 ## Three moments of verification — one layer is a feature; all three are the product
 
