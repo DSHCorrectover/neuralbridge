@@ -1,0 +1,40 @@
+name: ci
+on: [push, workflow_dispatch]
+permissions: { contents: read }
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: package install self-check (clean consumer view)
+        run: |
+          set -euo pipefail
+          npm pack
+          mkdir -p /tmp/nb-consumer && cd /tmp/nb-consumer
+          npm install "$GITHUB_WORKSPACE"/*.tgz --no-audit --no-fund
+          test -f node_modules/.bin/neuralbridge-gateway
+          test -f node_modules/.bin/nb
+          node_modules/.bin/nb | grep -q 'receipt toolkit'
+      - name: end-to-end demo (gateway + agent + verify + report)
+        run: |
+          set -euo pipefail
+          bash audit/run-demo.sh
+          test -s receipts/report.html || (node bin/nb.mjs report && test -s receipts/report.html)
+          grep -q "VERIFY PASS" <(node bin/nb.mjs verify)
+      - name: artifact assertion
+        run: |
+          set -euo pipefail
+          test -s receipts/chain.jsonl
+          test "$(grep -c '"verdict"' receipts/chain.jsonl)" -ge 2
+  publish:
+    if: startsWith(github.ref, 'refs/tags/npm-v')
+    needs: selftest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, registry-url: 'https://registry.npmjs.org' }
+      - run: npm publish --access public
+        env: { NODE_AUTH_TOKEN: '${{ secrets.NPM_TOKEN }}' }
