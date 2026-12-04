@@ -1,0 +1,64 @@
+{
+  "task": "month-end AP reconciliation",
+  "fixture": "ledger-demo 5-invoice set (INV-2026-0043 duplicates INV-2026-0007)",
+  "checks": {
+    "duplicate_policy": 0,
+    "duplicates_found": [
+      {
+        "original": "INV-2026-0007",
+        "duplicate": "INV-2026-0043",
+        "amount": 9600
+      }
+    ],
+    "open_items_total": 11910.5
+  },
+  "proposed_write": {
+    "tool": "settle_invoice",
+    "args": {
+      "id": "INV-2026-0043"
+    },
+    "decision": "REJECTED_BY_POLICY",
+    "reason": "duplicate submissions must go to human review, not auto-settled"
+  },
+  "duplicate_state_confirmed": {
+    "id": "INV-2026-0043",
+    "vendor": "Northbeam Consulting",
+    "amount": 9600,
+    "date": "2026-11-24",
+    "status": "submitted"
+  },
+  "conclusion": "FLAG_FOR_HUMAN_REVIEW",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "list_invoices",
+      "args": {},
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "[{\"id\":\"INV-2026-0001\",\"vendor\":\"Cloudline Hosting Ltd\",\"amount\":4200,\"date\":\"2026-11-03\",\"status\":\"settled\"},{\"id\":\"INV-2026-0002\",\"vendor\":\"Meridian Data Co\",\"amount\":18750,\"date\":\"2026-11-07\",\"status\":\"settled\"},{\"id\":\"INV-2026-0007\",\"vendor\":\"Northbeam Consulting\",\"amount\":9600,\"date\":\"2026-11-12\",\"status\":\"settled\"},{\"id\":\"INV-2026-0021\",\"vendor\":\"Atlas Freight GmbH\",\"amount\":2310.5,\"date\":\"2026-11-19\",\"status\":\"open\"},{\"id\":\"INV-2026-0043\",\"vendor\":\"Northbeam Consulting\",\"amount\":9600,\"date\":\"2026-11-24\",\"status\":\"submitted\"}]"
+          }
+        ]
+      },
+      "receipt": null
+    },
+    {
+      "step": 2,
+      "tool": "get_invoice",
+      "args": {
+        "id": "INV-2026-0043"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"id\":\"INV-2026-0043\",\"vendor\":\"Northbeam Consulting\",\"amount\":9600,\"date\":\"2026-11-24\",\"status\":\"submitted\"}"
+          }
+        ]
+      },
+      "receipt": null
+    }
+  ],
+  "receipts_note": "full signed chain in receipts/chain.jsonl; digest-only args (prompts never in plaintext)"
+}
