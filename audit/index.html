@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit Workbench — Verifiable Agent-Action Evidence for Audit Engagements</title>
+<meta name="description" content="Independent, cryptographically verifiable evidence for AI agent actions in audit workpapers. Every tool call signed (Ed25519), hash-chained, and independently re-verifiable offline. One command to run.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "NeuralBridge Audit Workbench",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Node.js 18+",
+  "description": "Deterministic audit demo: a reconciliation agent works through a signed gateway; every tool call produces an Ed25519 receipt, hash-chained and independently verifiable offline. Fills the agent-action evidence gap in audit platforms (Omnia-style agentic audit).",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Demo repository is open; engagement pricing on request." }
+}
+</script>
+<style>
+  :root { --ink:#1a1d29; --paper:#f7f6f2; --accent:#0f4c81; --ok:#1a7f4e; --mono:ui-monospace,Menlo,Consolas,monospace; }
+  body { margin:0; font:16px/1.65 Georgia,serif; color:var(--ink); background:var(--paper); }
+  .wrap { max-width:860px; margin:0 auto; padding:48px 24px; }
+  h1 { font-size:2rem; margin:0 0 6px; letter-spacing:-0.5px; }
+  h2 { font-size:1.25rem; margin:2.2em 0 0.6em; border-bottom:2px solid var(--accent); display:inline-block; padding-bottom:2px; }
+  .tag { color:#5a5f6e; font-size:0.95rem; margin-bottom:2em; }
+  code, pre { font-family:var(--mono); font-size:0.85rem; }
+  pre { background:#14161f; color:#d6e2f0; padding:16px 20px; border-radius:8px; overflow-x:auto; }
+  .pass { color:var(--ok); font-weight:bold; }
+  .card { background:#fff; border:1px solid #e3e0d8; border-radius:10px; padding:20px 24px; margin:1.2em 0; }
+  .cta { display:inline-block; background:var(--accent); color:#fff; padding:12px 26px; border-radius:6px; text-decoration:none; font-family:system-ui,sans-serif; font-weight:600; margin-top:12px; }
+  .cta.ghost { background:transparent; color:var(--accent); border:2px solid var(--accent); margin-left:10px; }
+  table { border-collapse:collapse; width:100%; font-size:0.92rem; }
+  td,th { border:1px solid #ddd9cf; padding:8px 12px; text-align:left; }
+  footer { margin-top:3em; font-size:0.85rem; color:#5a5f6e; border-top:1px solid #ddd9cf; padding-top:1em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Audit Workbench</h1>
+<p class="tag">Verifiable agent-action evidence for audit engagements — by NeuralBridge (Correctover)</p>
+
+<p><strong>The gap:</strong> audit platforms are putting AI agents into live engagements (Deloitte Omnia's "connected agentic intelligence", EY Canvas). But a workpaper that cites agent work needs <strong>evidence, not a log</strong> — a log is a story the application tells about itself; a workpaper is a professional deliverable someone will rely on.</p>
+
+<div class="card">
+  <p><strong>What this demo proves, in one command, deterministically (no LLM required):</strong></p>
+  <pre>bash audit/run-demo.sh</pre>
+  <p><span class="pass">VERIFY PASS:</span> N receipts, chain intact, all signatures valid, workpaper consistent</p>
+  <p>Every tool call the agent makes passes through a gateway that signs it (Ed25519, digest-only args) and hash-chains it. An <em>independent offline verifier</em> — trusting neither the agent nor the gateway — re-checks chain integrity, every signature, workpaper-to-receipt consistency, and the policy invariant: a step the workpaper claims was <em>refused</em> must not appear as an executed call.</p>
+</div>
+
+<h2>Why this matters to an audit partner</h2>
+<table>
+  <tr><th>Claim</th><th>Evidence on the record</th></tr>
+  <tr><td>"The agent did exactly this"</td><td>Signature + hash chain; mutation self-proof — flip one byte of a receipt and the verifier goes red. The evidence cannot be quietly rewritten, including by us.</td></tr>
+  <tr><td>"The agent stayed in its lane"</td><td>The decision to <em>flag for human review instead of auto-settling</em> is itself a signed receipt.</td></tr>
+  <tr><td>"Anyone can re-check it"</td><td>Offline verifier ships in the repo; replays byte-identically in any CI.</td></tr>
+  <tr><td>"It scales"</td><td>229,827 public tools replayed with zero synthesis or chain failures.</td></tr>
+</table>
+
+<h2>Engagements</h2>
+<p>The demo is open. What we sell is the evidence layer wired into <em>your</em> engagement: your agent stack, your policy boundaries, a workpaper-grade evidence pack your reviewers — or your regulator — can re-verify without trusting us. Typically scoped as an independent-verification engagement with fixed deliverables.</p>
+<a class="cta" href="mailto:wangguigui@correctover.com?subject=Audit%20Workbench%20—%20engagement%20inquiry">Request pricing</a>
+<a class="cta ghost" href="https://github.com/DSHCorrectover/neuralbridge/tree/main/audit">Run the demo yourself</a>
+
+<h2>Standards &amp; references</h2>
+<p style="font-size:0.92rem">Receipt format: <em>draft-correctover-ccs</em> (IETF Internet-Draft, individual submission — not an RFC or IETF endorsement). Scale evidence: DSHCorrectover/mcp-atlas-census. Corpus: DOI 10.5281/zenodo.24618874.</p>
+
+<footer>
+Guigui Wang | Correctover — AI Agent action-layer audit. Individual submissions; product names belong to their respective owners (referenced for context only).
+</footer>
+
+</div>
+</body>
+</html>
