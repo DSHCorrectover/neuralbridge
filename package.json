@@ -1,0 +1,36 @@
+{
+  "name": "neuralbridge-gateway",
+  "version": "0.1.1",
+  "description": "Full-cycle agent trust: admission (before), signed receipts (during), independent verification (after) \u2014 every agent tool call provable without trusting the agent, the gateway, or us.",
+  "license": "MIT",
+  "author": "Guigui Wang <wangguigui@correctover.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DSHCorrectover/neuralbridge.git"
+  },
+  "keywords": [
+    "mcp",
+    "agent",
+    "receipt",
+    "audit",
+    "ed25519",
+    "gateway",
+    "evidence",
+    "fail-closed"
+  ],
+  "type": "module",
+  "bin": {
+    "neuralbridge-gateway": "./gateway/gateway.mjs",
+    "nb": "./bin/nb.mjs"
+  },
+  "files": [
+    "gateway/",
+    "bin/",
+    "audit/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
